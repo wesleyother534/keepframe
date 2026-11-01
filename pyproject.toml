@@ -66,3 +66,4 @@ ignore = ["B023"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+addopts = "--basetemp=.pytest_tmp"

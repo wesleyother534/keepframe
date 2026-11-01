@@ -1,0 +1,29 @@
+# Created with Windows Package Manager (winget)
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.locale.1.6.0.schema.json
+
+PackageIdentifier: OmerBek.KeepFrame
+PackageVersion: 0.1.0
+PackageLocale: tr-TR
+Publisher: KeepFrame contributors
+PublisherUrl: https://github.com/omerbek/keepframe
+PublisherSupportUrl: https://github.com/omerbek/keepframe/issues
+Author: Ömer Şükrü Bektaş
+PackageName: KeepFrame
+PackageUrl: https://github.com/omerbek/keepframe
+License: GPL-3.0-or-later
+LicenseUrl: https://raw.githubusercontent.com/omerbek/keepframe/main/LICENSE
+Copyright: Copyright (c) 2024 Ömer Şükrü Bektaş
+ShortDescription: Yerel yapay zekâ ile benzer ve yinelenen fotoğrafları güvenle ayıklayın.
+Description: >
+  KeepFrame, DINOv2 yapay zekâ vektörleri ve algısal özetlerle seri çekimleri ve aynı açıdan çekilmiş benzer fotoğrafları yerel olarak gruplayan, en iyi kareyi seçmenize ve kalanları güvenle Geri Dönüşüm Kutusu'na veya karantinaya taşımanıza yardımcı olan bir Windows masaüstü uygulamasıdır.
+Tags:
+  - fotograflar
+  - kopyalar
+  - benzer-resimler
+  - seri-cekim
+  - ayiklama
+  - dinov2
+  - yapay-zeka
+ReleaseNotesUrl: https://github.com/omerbek/keepframe/releases/tag/v0.1.0
+ManifestType: locale
+ManifestVersion: 1.6.0

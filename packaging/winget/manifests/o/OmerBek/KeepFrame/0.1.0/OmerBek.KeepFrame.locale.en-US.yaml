@@ -1,0 +1,29 @@
+# Created with Windows Package Manager (winget)
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+
+PackageIdentifier: OmerBek.KeepFrame
+PackageVersion: 0.1.0
+PackageLocale: en-US
+Publisher: KeepFrame contributors
+PublisherUrl: https://github.com/omerbek/keepframe
+PublisherSupportUrl: https://github.com/omerbek/keepframe/issues
+Author: Ömer Şükrü Bektaş
+PackageName: KeepFrame
+PackageUrl: https://github.com/omerbek/keepframe
+License: GPL-3.0-or-later
+LicenseUrl: https://raw.githubusercontent.com/omerbek/keepframe/main/LICENSE
+Copyright: Copyright (c) 2024 Ömer Şükrü Bektaş
+ShortDescription: Find and safely cull duplicate and similar photos locally with AI.
+Description: >
+  KeepFrame is a fast, privacy-friendly desktop application that groups duplicate and similar photos (bursts, same-angle shots) locally using DINOv2 AI embeddings and perceptual hashes, helping you keep the best shot and safely delete or move the rest.
+Tags:
+  - photos
+  - duplicates
+  - similar-images
+  - burst
+  - culling
+  - dinov2
+  - directml
+ReleaseNotesUrl: https://github.com/omerbek/keepframe/releases/tag/v0.1.0
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

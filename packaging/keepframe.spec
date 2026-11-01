@@ -12,10 +12,18 @@ SRC = ROOT / "src"
 
 datas = [
     (str(SRC / "keepframe" / "ui" / "app_icon.png"), "keepframe/ui"),
+    (str(SRC / "keepframe" / "ui" / "app_icon.png"), "ui"),
 ]
+if (SRC / "keepframe" / "ui" / "app_icon.svg").exists():
+    datas.append((str(SRC / "keepframe" / "ui" / "app_icon.svg"), "keepframe/ui"))
+
 models = SRC / "keepframe" / "models"
 for f in models.glob("*.onnx"):
     datas.append((str(f), "keepframe/models"))
+    datas.append((str(f), "models"))
+for f in models.glob("*.task"):
+    datas.append((str(f), "keepframe/models"))
+    datas.append((str(f), "models"))
 datas += collect_data_files("pillow_heif")
 
 binaries = []

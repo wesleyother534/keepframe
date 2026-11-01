@@ -23,3 +23,4 @@ build/
 *.spec.bak
 tools/get_model.log
 *.tmp.onnx
+.pytest_tmp/

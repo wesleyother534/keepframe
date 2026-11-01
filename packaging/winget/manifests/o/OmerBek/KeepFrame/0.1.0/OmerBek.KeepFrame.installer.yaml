@@ -1,0 +1,27 @@
+# Created with Windows Package Manager (winget)
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+
+PackageIdentifier: OmerBek.KeepFrame
+PackageVersion: 0.1.0
+InstallerType: inno
+Scope: machine
+InstallModes:
+  - interactive
+  - silent
+  - silentWithProgress
+InstallerSwitches:
+  Silent: /VERYSILENT /NORESTART
+  SilentWithProgress: /SILENT /NORESTART
+UpgradeBehavior: install
+ProductCode: '{501FDE3E-6834-4B16-8754-98075CD66F73}_is1'
+AppsAndFeaturesEntries:
+  - DisplayName: KeepFrame
+    Publisher: KeepFrame contributors
+    ProductCode: '{501FDE3E-6834-4B16-8754-98075CD66F73}_is1'
+    UpgradeCode: '{501FDE3E-6834-4B16-8754-98075CD66F73}'
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/omerbek/keepframe/releases/download/v0.1.0/KeepFrame-Setup-0.1.0.exe
+    InstallerSha256: 64B1034D4820B67C4F263277DE7ABE8D841D49BE65BAEE19374DBFCB6704360D
+ManifestType: installer
+ManifestVersion: 1.6.0

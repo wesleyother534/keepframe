@@ -1,33 +1,51 @@
-; Inno Setup 6 script. Built automatically by packaging\build_exe.bat when Inno Setup is installed.
+; Inno Setup 6 script for KeepFrame
+; Built automatically by build_installer.bat or packaging\build_exe.bat
 #define AppName "KeepFrame"
+#define AppExeName "KeepFrame.exe"
+#define AppPublisher "KeepFrame contributors"
+#define AppURL "https://github.com/omerbek/keepframe"
 #ifndef AppVersion
-#define AppVersion "0.1.0"
+  #define AppVersion "0.1.0"
 #endif
 
 [Setup]
 AppId={{501FDE3E-6834-4B16-8754-98075CD66F73}
 AppName={#AppName}
 AppVersion={#AppVersion}
-AppPublisher=KeepFrame contributors
-AppPublisherURL=https://github.com/omerbek/keepframe
-AppSupportURL=https://github.com/omerbek/keepframe/issues
+AppVerName={#AppName} {#AppVersion}
+AppPublisher={#AppPublisher}
+AppPublisherURL={#AppURL}
+AppSupportURL={#AppURL}/issues
+AppUpdatesURL={#AppURL}/releases
 LicenseFile=..\LICENSE
 DefaultDirName={autopf}\{#AppName}
 DefaultGroupName={#AppName}
+AllowNoIcons=yes
 OutputDir=..\dist
 OutputBaseFilename=KeepFrame-Setup-{#AppVersion}
 SetupIconFile=keepframe.ico
-UninstallDisplayIcon={app}\KeepFrame.exe
+UninstallDisplayIcon={app}\{#AppExeName}
 Compression=lzma2/ultra64
 SolidCompression=yes
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 WizardStyle=modern
-PrivilegesRequiredOverridesAllowed=dialog
+PrivilegesRequired=lowest
+PrivilegesRequiredOverridesAllowed=commandline dialog
+CloseApplications=yes
+RestartApplications=no
+CloseApplicationsFilter={#AppExeName}
+AppMutex=KeepFrameSingleInstanceMutex
+DisableProgramGroupPage=yes
+UsedUserAreasWarning=no
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "turkish"; MessagesFile: "compiler:Languages\Turkish.isl"
+
+[CustomMessages]
+english.AppDescription=Duplicate and similar photo finder with local AI
+turkish.AppDescription=Yerel yapay zekâ destekli benzer ve yinelenen fotoğraf bulucu
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
@@ -36,8 +54,15 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Source: "..\dist\KeepFrame\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
 
 [Icons]
-Name: "{group}\{#AppName}"; Filename: "{app}\KeepFrame.exe"
-Name: "{autodesktop}\{#AppName}"; Filename: "{app}\KeepFrame.exe"; Tasks: desktopicon
+Name: "{group}\{#AppName}"; Filename: "{app}\{#AppExeName}"; Comment: "{cm:AppDescription}"
+Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExeName}"; Tasks: desktopicon; Comment: "{cm:AppDescription}"
+
+[Registry]
+Root: HKA; Subkey: "Software\Microsoft\Windows\CurrentVersion\App Paths\{#AppExeName}"; ValueType: string; ValueName: ""; ValueData: "{app}\{#AppExeName}"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Microsoft\Windows\CurrentVersion\App Paths\{#AppExeName}"; ValueType: string; ValueName: "Path"; ValueData: "{app}"; Flags: uninsdeletekey
 
 [Run]
-Filename: "{app}\KeepFrame.exe"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
+
+[UninstallDelete]
+Type: filesandordirs; Name: "{app}"

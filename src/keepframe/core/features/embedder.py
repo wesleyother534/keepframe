@@ -25,10 +25,18 @@ PREFERRED_PROVIDERS = ["CUDAExecutionProvider", "DmlExecutionProvider", "CPUExec
 
 
 def model_paths() -> list[Path]:
-    here = Path(__file__).resolve().parents[2] / "models" / MODEL_NAME
-    out = [here]
+    out: list[Path] = []
     if getattr(sys, "frozen", False):
-        out.insert(0, Path(sys.executable).parent / "models" / MODEL_NAME)
+        exe_dir = Path(sys.executable).parent
+        out.append(exe_dir / "models" / MODEL_NAME)
+        out.append(exe_dir / "_internal" / "models" / MODEL_NAME)
+        out.append(exe_dir / "_internal" / "keepframe" / "models" / MODEL_NAME)
+        meipass = getattr(sys, "_MEIPASS", None)
+        if meipass:
+            out.append(Path(meipass) / "models" / MODEL_NAME)
+            out.append(Path(meipass) / "keepframe" / "models" / MODEL_NAME)
+    here = Path(__file__).resolve().parents[2] / "models" / MODEL_NAME
+    out.append(here)
     from ..paths import data_dir
     out.append(data_dir() / "models" / MODEL_NAME)
     return out
