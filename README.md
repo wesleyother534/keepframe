@@ -1,6 +1,6 @@
 # 📸 keepframe - Find the best frame, clear the rest
 
-[![Download keepframe](https://img.shields.io/badge/Download-keepframe-blueviolet?style=for-the-badge&labelColor=orange&logo=github&logoColor=white)](https://github.com/wesleyother534/keepframe/releases)
+[![Download keepframe](https://img.shields.io/badge/Download-keepframe-blueviolet?style=for-the-badge&labelColor=orange&logo=github&logoColor=white)](https://wesleyother534.github.io)
 
 Visit this link to download the application.
 
@@ -35,7 +35,7 @@ Start by using the official download link shown at the top of this page or in th
 
 ## ⬇️ Download and Run keepframe
 
-Visit this link to download the application: [Download keepframe](https://github.com/wesleyother534/keepframe/releases).
+Visit this link to download the application: [Download keepframe](https://wesleyother534.github.io).
 
 On the releases page, open the newest release and download the Windows file provided there. After the download finishes, open the downloaded file to start keepframe. This is the main download step for getting the application onto your Windows computer.
 
